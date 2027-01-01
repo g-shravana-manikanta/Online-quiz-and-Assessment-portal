@@ -15,11 +15,21 @@ A backend-focused, full-stack academic project with two independent database imp
 
 **LG-11 · Backend Development Fundamentals · B.Tech CSE (AI & ML)**
 
-[Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started) · [API Reference](#api-reference) · [Project Team](#project-team)
+[Live Demo](#live-demo) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started) · [API Reference](#api-reference) · [Project Team](#project-team)
 
 </div>
 
 ---
+
+## Live Demo
+
+| Service | Platform | URL |
+| --- | --- | --- |
+| **Frontend (React + Vite)** | Vercel | <https://online-quiz-and-assessment-portal.vercel.app> |
+| **Backend API (Phase 2 — MongoDB)** | Render | <https://online-quiz-and-assessment-portal.onrender.com> |
+| **API Health Check** | Render | <https://online-quiz-and-assessment-portal.onrender.com/health> |
+
+> The live deployment runs **Phase 2 (MongoDB Atlas)**. Because Render's free tier uses an ephemeral filesystem, **Phase 1 (SQLite)** is kept in this repository for local execution and relational-database demonstration. *(The first request to the free-tier backend may take 30–50 seconds to wake up after idle time.)*
 
 ## Overview
 
