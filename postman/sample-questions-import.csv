@@ -1,7 +1,0 @@
-text,subjectCode,difficulty,options,correctOption,tags
-"What is the time complexity of looking up a key in a hash table, on average?",CS201,easy,"O(1)|O(log n)|O(n)|O(n^2)",O(1),"hashing|complexity"
-"In SQL, what does ""ACID"" stand for in transactions?",CS202,medium,"Atomicity, Consistency, Isolation, Durability|Access, Control, Index, Data|Array, Cache, Input, Disk","Atomicity, Consistency, Isolation, Durability","transactions|acid"
-Invalid difficulty example,CS201,impossible,A|B,A,demo
-Unknown subject code example,UNKNOWN99,easy,A|B,A,demo
-Answer key mismatch example,CS201,hard,Red|Blue|Green,Yellow,demo
-"Which Express method handles HTTP PATCH requests?",CS301,easy,"app.patch()|app.put()|app.update()|app.modify()",app.patch(),"express|rest"

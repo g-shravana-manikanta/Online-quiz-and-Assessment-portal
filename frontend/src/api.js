@@ -1,4 +1,7 @@
 const TOKEN_KEY = "quiz_portal_token";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+
+const buildUrl = (path) => `${API_BASE_URL}${path}`;
 
 export const getStoredToken = () => localStorage.getItem(TOKEN_KEY);
 export const setStoredToken = (token) => {
@@ -38,7 +41,7 @@ export const apiRequest = async (path, options = {}) => {
     }
   }
 
-  const response = await fetch(path, {
+  const response = await fetch(buildUrl(path), {
     method,
     headers: requestHeaders,
     body: payload,
@@ -68,7 +71,7 @@ export const apiRequest = async (path, options = {}) => {
 
 export const downloadCsv = async (path, filename) => {
   const token = getStoredToken();
-  const response = await fetch(path, {
+  const response = await fetch(buildUrl(path), {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
 
@@ -97,7 +100,7 @@ export const downloadCsv = async (path, filename) => {
 };
 
 export const fetchHealth = async () => {
-  const response = await fetch("/health");
+  const response = await fetch(buildUrl("/health"));
   if (!response.ok) {
     throw new Error("Backend offline");
   }

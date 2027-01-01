@@ -21,6 +21,36 @@ const resultRoutes = require("./routes/resultRoutes");
 
 const app = express();
 
+// Allow cross-origin requests from configured frontend URL(s) when deployed separately.
+app.use((request, response, next) => {
+  const origin = request.headers.origin;
+  const configured = (process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((url) => url.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+  const normalizedOrigin = origin ? origin.replace(/\/+$/, "") : "";
+
+  const isLocalDev =
+    process.env.NODE_ENV !== "production" &&
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalizedOrigin);
+
+  if (
+    origin &&
+    (configured.includes("*") || configured.includes(normalizedOrigin) || isLocalDev)
+  ) {
+    response.setHeader("Access-Control-Allow-Origin", origin);
+    response.setHeader("Vary", "Origin");
+    response.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+    response.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
+    response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+  }
+
+  if (request.method === "OPTIONS") {
+    return response.sendStatus(204);
+  }
+  return next();
+});
+
 // Parse JSON request bodies only (text/csv stays as a readable stream for import).
 app.use(express.json({ limit: "1mb" }));
 app.use(logger);
